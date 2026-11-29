@@ -1,255 +1,322 @@
-'use client'
+"use client";
+import { useState } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { FaGithub, FaExternalLinkAlt, FaStar } from "react-icons/fa";
 
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa"
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Pagination, Autoplay } from 'swiper/modules'
-import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
-import Image from "next/image"
-import 'swiper/css'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
+const shot = (url: string) =>
+  `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=1200`;
 
-interface Project {
-  title: string
-  description: string
-  tech: string[]
-  image: string
-  github: string
-  live: string
-}
+type Project = {
+  title: string;
+  description: string;
+  image: string;
+  tech: string[];
+  github: string;
+  live: string;
+  category: "Full-Stack" | "Front-End";
+  featured?: boolean;
+};
 
-interface ProjectsProps {}
+const projects: Project[] = [
+  {
+    title: "Shapora",
+    description:
+      "A full-stack online shopping platform with product listings, detailed product pages, cart and a complete shopping experience.",
+    image: shot("https://shoporo-next-app.vercel.app"),
+    tech: ["Next.js", "React", "Tailwind CSS", "Firebase", "Express.js", "MongoDB"],
+    github: "https://github.com/mahmud014/Shoporo-next-app",
+    live: "https://shoporo-next-app.vercel.app",
+    category: "Full-Stack",
+    featured: true,
+  },
+  {
+    title: "DishDive",
+    description:
+      "A restaurant review platform where food lovers discover restaurants, explore menus and share reviews — with authentication and a full-stack backend.",
+    image: "https://i.ibb.co.com/bjWrcY3d/fresh-tasty-meal-close-up.jpg",
+    tech: ["React", "Node.js", "Tailwind CSS", "Firebase", "Express.js", "MongoDB"],
+    github: "https://github.com/mahmud014/DishDive",
+    live: "https://dishdive-e699b.web.app",
+    category: "Full-Stack",
+    featured: true,
+  },
+  {
+    title: "QuantumCode",
+    description:
+      "An app-store style web app to discover applications, view detailed app pages with ratings and reviews, and explore download statistics with interactive charts.",
+    image: shot("https://quantumcode-aplication.vercel.app"),
+    tech: ["React", "Tailwind CSS", "Recharts", "JavaScript"],
+    github: "https://github.com/mahmud014/quantumcode-aplication",
+    live: "https://quantumcode-aplication.vercel.app",
+    category: "Front-End",
+    featured: true,
+  },
+  {
+    title: "Portfolio Website",
+    description:
+      "A personal portfolio website showcasing projects, skills, and experience with modern animations, dark mode, and a working contact form.",
+    image: shot("https://shukur-portfolio.vercel.app"),
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    github: "https://github.com/mahmud014/Portfolio",
+    live: "https://shukur-portfolio.vercel.app/",
+    category: "Front-End",
+  },
+  {
+    title: "Skill-Hive",
+    description:
+      "A task marketplace platform where users can post tasks, browse available tasks and connect with skilled people to get work done.",
+    image: shot("https://skill-hive-gold.vercel.app"),
+    tech: ["React", "JavaScript", "Tailwind CSS", "MongoDB"],
+    github: "https://github.com/mahmud014/Skill-Hive",
+    live: "https://skill-hive-gold.vercel.app",
+    category: "Full-Stack",
+  },
+  {
+    title: "The Dragon News",
+    description:
+      "A responsive news portal with category-based browsing, detailed article pages and Firebase authentication for readers.",
+    image: shot("https://dragon-news-37713.web.app"),
+    tech: ["React", "Tailwind CSS", "Firebase", "JavaScript"],
+    github: "https://github.com/mahmud014/The-Dragon-News",
+    live: "https://dragon-news-37713.web.app",
+    category: "Front-End",
+  },
+  {
+    title: "Book Vibe",
+    description:
+      "A book discovery platform with curated book lists, detailed book pages, reading lists and wishlist management.",
+    image: shot("https://book-vibe-chi.vercel.app"),
+    tech: ["React", "Tailwind CSS", "JavaScript"],
+    github: "https://github.com/mahmud014/Book-Vibe",
+    live: "https://book-vibe-chi.vercel.app",
+    category: "Front-End",
+  },
+  {
+    title: "English Janala",
+    description:
+      "An English learning platform for Bangla speakers with lessons, vocabulary practice and pronunciation features.",
+    image: shot("https://english-janala-app.vercel.app"),
+    tech: ["JavaScript", "Tailwind CSS", "API Integration"],
+    github: "https://github.com/mahmud014/English-Janala",
+    live: "https://english-janala-app.vercel.app",
+    category: "Front-End",
+  },
+  {
+    title: "Payoo Mobile Banking",
+    description:
+      "A mobile banking web app interface with login, balance overview and transaction features like add money, cash out and transfers.",
+    image: shot("https://mobile-payoo.vercel.app"),
+    tech: ["JavaScript", "Tailwind CSS", "DOM Manipulation"],
+    github: "https://github.com/mahmud014/Payoo-Mobile-Banking",
+    live: "https://mobile-payoo.vercel.app",
+    category: "Front-End",
+  },
+  {
+    title: "Emergency Hotline",
+    description:
+      "A directory of emergency service hotlines with one-click calling and copy features, built for quick access during urgent situations.",
+    image: shot("https://emergency-hotline-two.vercel.app"),
+    tech: ["JavaScript", "Tailwind CSS", "DOM Manipulation"],
+    github: "https://github.com/mahmud014/Emergency-Hotline",
+    live: "https://emergency-hotline-two.vercel.app",
+    category: "Front-End",
+  },
+];
 
-const Projects: React.FC<ProjectsProps> = () => {
-  const ref = useRef<HTMLElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-  
-  const projects: Project[] = [
-    {
-      title: "Portfolio Website",
-      description: "This very portfolio — built with Next.js, TypeScript and Tailwind CSS, with smooth Framer Motion animations, a working contact form and a fully responsive design.",
-      tech: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
-      github: "https://github.com/mahmud014/Portfolio",
-      live: "https://shukur-portfolio.vercel.app"
-    },
-    {
-      title: "QuantumCode",
-      description: "An app-store style web app to discover and explore applications, with category browsing, charts and install tracking saved in LocalStorage.",
-      tech: ["React", "Tailwind", "Recharts", "LocalStorage"],
-      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=600&fit=crop",
-      github: "https://github.com/mahmud014/app-aplication",
-      live: "https://quantumcode-aplication.vercel.app"
-    },
-    {
-      title: "Book Vibe",
-      description: "Discover, read, and organize your favorite books with categories, ratings, and personalized reading lists.",
-      tech: ["React", "API", "Tailwind"],
-      image: "https://i.ibb.co.com/dwYMP3NZ/istockphoto-1313532517-612x612.jpg",
-      github: "https://github.com/mahmud014/book-vibe",
-      live: "https://book-vibe-chi.vercel.app/"
-    },
-    {
-      title: "Shapora - E-commerce Store",
-      description: "Full-stack e-commerce platform built with Next.js, Express and MongoDB — product browsing, cart, Firebase authentication and a complete checkout flow.",
-      tech: ["Next.js", "React", "MongoDB", "Express"],
-      image: "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=600&fit=crop",
-      github: "https://github.com/mahmud014/Shoporo-next-app",
-      live: "https://shoporo-next-app.vercel.app/"
-    },
-    {
-      title: "The Dragon News",
-      description: "A modern news portal providing real-time headlines, category-based news, detailed articles, and a clean reading experience.",
-      tech: ["React", "Firebase", "Tailwind"],
-      image: "https://i.ibb.co.com/xSgL5DWL/istockphoto-182779981-612x612.jpg",
-      github: "https://github.com/mahmud014/The-Dragon-News",
-      live: "https://dragon-news-37713.web.app/"
-    },
-    {
-      title: "Skill-Hive",
-      description: "An interactive platform where people can offer, learn and exchange skills with each other — with user profiles, skill listings and a MongoDB-backed API.",
-      tech: ["React", "MongoDB", "Tailwind", "daisyUI"],
-      image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&h=600&fit=crop",
-      github: "https://github.com/mahmud014/Skill-Hive",
-      live: "https://skill-hive-gold.vercel.app/"
-    },
-    {
-      title: "DishDive",
-      description: "A restaurant review platform to explore restaurants, read and write reviews and discover favourite dishes — built with React, Express and MongoDB Atlas.",
-      tech: ["React", "Node.js", "MongoDB", "Firebase"],
-      image: "https://i.ibb.co.com/8VmT9wK/istockphoto-172446562-612x612.jpg",
-      github: "https://github.com/mahmud014/DishDive-restaurant-App",
-      live: "https://dishdive-e699b.web.app/"
-    },
-    {
-      title: "Emergency Hotline",
-      description: "A quick-access emergency support app with one-tap calling, location sharing, and essential hotline numbers for police, fire service, and medical services.",
-      tech: ["JavaScript", "API", "LocalStorage"],
-      image: "https://i.ibb.co.com/VcD3VCF0/istockphoto-1363270862-612x612.jpg",
-      github: "https://github.com/mahmud014/Emergency-Hotline-Assignment-5",
-      live: "https://emergency-hotline-two.vercel.app/"
-    },
-    {
-      title: "Payoo - Mobile Pay App",
-      description: "A secure and user-friendly mobile payment system for sending money, mobile recharge, bill payments, and transaction tracking.",
-      tech: ["JavaScript", "HTML", "Tailwind"],
-      image: "https://i.ibb.co.com/rRPp0qfy/photo-1651055705032-d4187855b004.jpg",
-      github: "https://github.com/mahmud014/mobile-payoo",
-      live: "https://mobile-payoo.vercel.app/"
-    },
-    {
-      title: "English Janala",
-      description: "Learn English easily with vocabulary practice, daily lessons, quizzes, and real-life examples — designed for Bangla speakers.",
-      tech: ["JavaScript", "API", "Tailwind"],
-      image: "https://i.ibb.co.com/sdNLPPyH/istockphoto-2208643645-612x612.webp",
-      github: "https://github.com/mahmud014/English-janala-app",
-      live: "https://english-janala-app.vercel.app/"
-    }
-  ]
+const filters = ["All", "Full-Stack", "Front-End"] as const;
+type Filter = (typeof filters)[number];
+
+const TechChips = ({ tech }: { tech: string[] }) => (
+  <div className="flex flex-wrap gap-2">
+    {tech.map((t) => (
+      <span
+        key={t}
+        className="px-3 py-1 text-xs font-semibold bg-gradient-to-r from-secondary/10 to-accent/10 text-gray-700 dark:text-gray-300 rounded-full border border-secondary/20"
+      >
+        {t}
+      </span>
+    ))}
+  </div>
+);
+
+const ProjectButtons = ({ project }: { project: Project }) => (
+  <div className="flex gap-3">
+    <motion.a
+      href={project.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-xl font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+      whileHover={{ scale: 1.03 }}
+      whileTap={{ scale: 0.97 }}
+    >
+      <FaGithub /> Code
+    </motion.a>
+    <motion.a
+      href={project.live}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-secondary to-accent text-white rounded-xl font-semibold shadow-lg shadow-secondary/25 hover:shadow-xl hover:shadow-secondary/30 transition-shadow"
+      whileHover={{ scale: 1.03 }}
+      whileTap={{ scale: 0.97 }}
+    >
+      <FaExternalLinkAlt /> Live Demo
+    </motion.a>
+  </div>
+);
+
+const FeaturedCard = ({
+  project,
+  index,
+  wide,
+}: {
+  project: Project;
+  index: number;
+  wide?: boolean;
+}) => (
+  <motion.article
+    initial={{ opacity: 0, y: 40 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-60px" }}
+    transition={{ duration: 0.55, delay: index * 0.12 }}
+    className={`group grid md:grid-cols-2 bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-700 hover:border-secondary/50 hover:shadow-2xl transition-all duration-300 ${
+      wide ? "lg:col-span-2" : ""
+    }`}
+  >
+    <div className="relative h-60 md:h-full min-h-[240px] overflow-hidden">
+      <Image
+        src={project.image}
+        alt={project.title}
+        fill
+        unoptimized
+        className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+      />
+      <span className="absolute top-4 left-4 flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-secondary to-accent text-white rounded-full shadow-lg">
+        <FaStar /> Featured
+      </span>
+    </div>
+    <div className="p-7 flex flex-col gap-4">
+      <div>
+        <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-secondary transition-colors">
+          {project.title}
+        </h3>
+        <span className="inline-block mt-2 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide bg-secondary/10 text-secondary rounded-md">
+          {project.category}
+        </span>
+      </div>
+      <p className="text-gray-600 dark:text-gray-300 leading-relaxed flex-1">
+        {project.description}
+      </p>
+      <TechChips tech={project.tech} />
+      <ProjectButtons project={project} />
+    </div>
+  </motion.article>
+);
+
+const GridCard = ({ project, index }: { project: Project; index: number }) => (
+  <motion.article
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-40px" }}
+    transition={{ duration: 0.45, delay: (index % 3) * 0.1 }}
+    className="group bg-white dark:bg-gray-800 rounded-3xl shadow-lg overflow-hidden border border-gray-100 dark:border-gray-700 hover:border-secondary/50 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+  >
+    <div className="relative h-48 overflow-hidden">
+      <Image
+        src={project.image}
+        alt={project.title}
+        fill
+        unoptimized
+        className="object-cover object-top group-hover:scale-110 transition-transform duration-500"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+      <h3 className="absolute bottom-3 left-4 right-4 text-lg font-bold text-white drop-shadow">
+        {project.title}
+      </h3>
+      <span className="absolute top-3 right-3 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide bg-black/50 text-white rounded-md backdrop-blur-sm">
+        {project.category}
+      </span>
+    </div>
+    <div className="p-5 flex flex-col gap-4 flex-1">
+      <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed flex-1">
+        {project.description}
+      </p>
+      <TechChips tech={project.tech.slice(0, 4)} />
+      <ProjectButtons project={project} />
+    </div>
+  </motion.article>
+);
+
+const Projects = () => {
+  const [filter, setFilter] = useState<Filter>("All");
+
+  const matching = projects.filter(
+    (p) => filter === "All" || p.category === filter
+  );
+  const featured = matching.filter((p) => p.featured);
+  const rest = matching.filter((p) => !p.featured);
 
   return (
-    <section ref={ref} className="w-full max-w-7xl mx-auto py-20">
-      <motion.div 
-        className="mb-16"
-        initial={{ opacity: 0, y: 50 }}
-        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-        transition={{ duration: 0.6 }}
-      >
-        <motion.div 
-          className="inline-flex items-center gap-2 bg-secondary/20 px-4 py-2 rounded-full mb-6"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-          transition={{ duration: 0.5 }}
+    <section id="projects" className="py-20 bg-white dark:bg-gray-900">
+      <div className="container mx-auto px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-10"
         >
-          <motion.span 
-            className="w-2 h-2 bg-secondary rounded-full"
-            animate={{
-              scale: [1, 1.5, 1],
-              opacity: [1, 0.5, 1],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">My Projects</span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            Featured{" "}
+            <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
+              Projects
+            </span>
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+            A selection of my recent work — real projects, live on the web
+          </p>
         </motion.div>
-        
-        <motion.h2 
-          className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight mb-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          Showcasing my <span className="text-secondary">creative work</span>
-        </motion.h2>
-        <motion.p 
-          className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          Real projects I have designed, built and deployed — with live demos and source code
-        </motion.p>
-      </motion.div>
 
-      <Swiper
-        modules={[Navigation, Pagination, Autoplay]}
-        spaceBetween={30}
-        slidesPerView={1}
-        navigation
-        pagination={{ clickable: true }}
-        autoplay={{ delay: 3000, disableOnInteraction: false }}
-        breakpoints={{
-          640: {
-            slidesPerView: 1,
-            spaceBetween: 20,
-          },
-          768: {
-            slidesPerView: 2,
-            spaceBetween: 30,
-          },
-          1024: {
-            slidesPerView: 3,
-            spaceBetween: 30,
-          },
-        }}
-        className="projects-swiper"
-      >
-        {projects.map((project, index) => (
-          <SwiperSlide key={index}>
-            <motion.div 
-              className="group relative bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-secondary h-full"
-              whileHover={{ y: -10, scale: 1.02 }}
-              transition={{ duration: 0.3 }}
+        <div className="flex justify-center gap-3 mb-12 flex-wrap">
+          {filters.map((f) => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              className={`px-6 py-2.5 rounded-full font-semibold transition-all duration-300 ${
+                filter === f
+                  ? "bg-gradient-to-r from-secondary to-accent text-white shadow-lg shadow-secondary/25"
+                  : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700"
+              }`}
             >
-              <div className="relative overflow-hidden h-56">
-                <motion.div
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <Image 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover"
-                    width={800}
-                    height={600}
-                  />
-                </motion.div>
-                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/50 to-transparent opacity-60"></div>
-                <motion.div 
-                  className="absolute bottom-4 left-4 right-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <h3 className="text-2xl font-bold text-white mb-2">{project.title}</h3>
-                </motion.div>
-              </div>
-              <div className="p-6">
-                <p className="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tech.map((tech, i) => (
-                    <motion.span 
-                      key={i} 
-                      className="bg-secondary/20 text-secondary text-xs px-3 py-1.5 rounded-full font-semibold"
-                      whileHover={{ scale: 1.1, backgroundColor: "rgba(174, 255, 114, 0.3)" }}
-                    >
-                      {tech}
-                    </motion.span>
-                  ))}
-                </div>
-                <div className="flex gap-4">
-                  <motion.a 
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full font-semibold"
-                    whileHover={{ scale: 1.05, boxShadow: "0 5px 15px rgba(13, 36, 38, 0.3)" }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <FaGithub className="text-lg" /> Code
-                  </motion.a>
-                  <motion.a 
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 bg-secondary text-primary px-4 py-2 rounded-full font-semibold"
-                    whileHover={{ scale: 1.05, boxShadow: "0 5px 15px rgba(174, 255, 114, 0.3)" }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <FaExternalLinkAlt /> Demo
-                  </motion.a>
-                </div>
-              </div>
-            </motion.div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </section>
-  )
-}
+              {f === "All" ? "All Projects" : f}
+            </button>
+          ))}
+        </div>
 
-export default Projects
+        <div key={filter}>
+          {featured.length > 0 && (
+            <div className="grid lg:grid-cols-2 gap-8 mb-8">
+              {featured.map((p, i) => (
+                <FeaturedCard
+                  key={p.title}
+                  project={p}
+                  index={i}
+                  wide={featured.length % 2 === 1 && i === featured.length - 1}
+                />
+              ))}
+            </div>
+          )}
+          {rest.length > 0 && (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {rest.map((p, i) => (
+                <GridCard key={p.title} project={p} index={i} />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
