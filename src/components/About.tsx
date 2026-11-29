@@ -209,7 +209,7 @@ const About: React.FC<AboutProps> = () => {
 
             <motion.a 
               className="flex cursor-pointer items-center gap-2 bg-secondary text-primary font-semibold px-6 py-3 rounded-full shadow-lg" 
-              href="/Shukur_Mahmud_CV.pdf" download 
+              href="/Shukur_Mahmud_resume.pdf" download 
               rel="noopener noreferrer"
               whileHover={{ 
                 scale: 1.05,
