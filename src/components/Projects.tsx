@@ -34,7 +34,7 @@ const projects: Project[] = [
     title: "DishDive",
     description:
       "A restaurant review platform where food lovers discover restaurants, explore menus and share reviews — with authentication and a full-stack backend.",
-    image: "https://i.ibb.co.com/bjWrcY3d/fresh-tasty-meal-close-up.jpg",
+    image: "https://i.postimg.cc/tRS5XdfM/media-generation-dishdive-cover-0-475458cb-4240-47b5-a31d-6b96b4e251d7.jpg",
     tech: ["React", "Node.js", "Tailwind CSS", "Firebase", "Express.js", "MongoDB"],
     github: "https://github.com/mahmud014/DishDive",
     live: "https://dishdive-e699b.web.app",
