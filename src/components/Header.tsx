@@ -72,7 +72,7 @@ const Header: React.FC<HeaderProps> = () => {
           ))}
         </div>
         <div className="flex items-center space-x-4">
-          <a href="/Shukur_Mahmud_CV.pdf" download 
+          <a href="/Shukur_Mahmud_CV..pdf" download 
           className="hidden md:block bg-secondary text-primary font-semibold px-6 py-3 rounded-full shadow-lg hover:scale-105 transition-all" 
           rel="noopener noreferrer">
             Download CV
@@ -126,7 +126,7 @@ const Header: React.FC<HeaderProps> = () => {
               >
                 <a
                   className="block text-center bg-secondary text-primary font-semibold px-4 py-2 rounded-lg"
-                  href="/Shukur_Mahmud_CV.pdf" download
+                  href="/Shukur_Mahmud_CV..pdf" download
                   rel="noopener noreferrer"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
