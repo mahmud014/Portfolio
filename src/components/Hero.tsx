@@ -131,21 +131,11 @@ const Hero: React.FC<HeroProps> = () => {
           <div className="relative">
             <motion.div
               className="w-80 h-80 rounded-full shadow-2xl border-8 border-white dark:border-gray-800 overflow-hidden"
-              initial={{ scale: 0, rotate: -180, y: 0 }}
-              animate={{ 
-                scale: 1, 
-                rotate: 0,
-                y: [-10, 10, -10],
-              }}
+              initial={{ scale: 0, rotate: -180 }}
+              animate={{ scale: 1, rotate: 0 }}
               transition={{ 
                 scale: { duration: 1.2, delay: 0.5, type: "spring", stiffness: 100 },
                 rotate: { duration: 1.2, delay: 0.5 },
-                y: {
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 1.7
-                }
               }}
               whileHover={{
                 scale: 1.05,
@@ -174,22 +164,16 @@ const Hero: React.FC<HeroProps> = () => {
               }}
             >
               <div className="flex items-center gap-3">
-                <motion.div 
+                <div 
                   className="w-12 h-12 bg-gradient-to-br from-secondary to-accent rounded-full flex items-center justify-center"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                 >
                   <span className="text-2xl">🚀</span>
-                </motion.div>
+                </div>
                 <div>
                   <p className="text-xs text-gray-500 dark:text-gray-400">Status</p>
-                  <motion.p
-                    className="text-sm font-bold text-gray-900 dark:text-white"
-                    animate={{ opacity: [1, 0.7, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
+                  <p className="text-sm font-bold text-gray-900 dark:text-white">
                     Open to Projects
-                  </motion.p>
+                  </p>
                 </div>
               </div>
             </motion.div>

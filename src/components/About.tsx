@@ -64,16 +64,8 @@ const About: React.FC<AboutProps> = () => {
             whileHover={{ scale: 1.05, rotate: 5 }}
             transition={{ duration: 0.3 }}
           >
-            <motion.div 
+            <div 
               className="w-80 h-80 rounded-full border-8 border-primary overflow-hidden shadow-2xl"
-              animate={{
-                borderColor: ["#0D2426", "#AEFF72", "#0D2426"],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
             >
               <Image 
                 src="/Shukur-pic.png" 
@@ -82,7 +74,7 @@ const About: React.FC<AboutProps> = () => {
                 width={320}
                 height={320}
               />
-            </motion.div>
+            </div>
           </motion.div>
         </motion.div>
 
