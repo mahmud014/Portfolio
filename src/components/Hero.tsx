@@ -49,7 +49,7 @@ const Hero: React.FC<HeroProps> = () => {
                 ease: 'easeInOut',
               }}
             />
-            <span>Available for opportunities</span>
+            <span>Open to new opportunities</span>
           </motion.div>
 
           {/* Heading */}
@@ -62,7 +62,7 @@ const Hero: React.FC<HeroProps> = () => {
           >
             Hi, I&apos;m <span className="text-gradient">Shukur</span>
             <br />
-            <span className="text-3xl md:text-4xl lg:text-5xl">Full-Stack Developer</span>
+            <span className="text-2xl md:text-3xl lg:text-4xl">Web Developer & Customer Support Specialist</span>
           </motion.h1>
 
           {/* Description */}
@@ -73,7 +73,7 @@ const Hero: React.FC<HeroProps> = () => {
             }}
             className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto lg:mx-0"
           >
-            Fresh graduate passionate about creating beautiful web experiences. Skilled in React, Node.js, and modern web technologies.
+            I build modern, responsive web apps with React, Next.js and Node.js — and support the customers who use them. Currently working at Digitavision Ltd & Grow Business Solutions.
           </motion.p>
 
           {/* Buttons */}
@@ -154,7 +154,7 @@ const Hero: React.FC<HeroProps> = () => {
               }}
             >
               <Image
-                alt="Shukur - Aspiring Full-Stack Developer"
+                alt="Md. Shukur Mahmud - Web Developer & Customer Support Specialist"
                 className="w-full h-full object-cover"
                 src="/Shukur-pic.png"
                 width={320}
@@ -188,7 +188,7 @@ const Hero: React.FC<HeroProps> = () => {
                     animate={{ opacity: [1, 0.7, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    Ready to Work
+                    Open to Projects
                   </motion.p>
                 </div>
               </div>

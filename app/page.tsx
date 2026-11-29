@@ -3,6 +3,8 @@ import Hero from '../src/components/Hero'
 import SkillsMarquee from '../src/components/SkillsMarquee'
 import Skills from '../src/components/Skills'
 import About from '../src/components/About'
+import Experience from '../src/components/Experience'
+import Education from '../src/components/Education'
 import Projects from '../src/components/Projects'
 import Contact from '../src/components/Contact'
 import Footer from '../src/components/Footer'
@@ -22,6 +24,12 @@ export default function Home() {
         <div className="px-4 sm:px-6 lg:px-8">
           <div id="about">
             <About />
+          </div>
+          <div id="experience">
+            <Experience />
+          </div>
+          <div id="education">
+            <Education />
           </div>
           <div id="skills">
             <Skills />

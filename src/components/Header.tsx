@@ -21,7 +21,7 @@ const Header: React.FC<HeaderProps> = () => {
 
   useEffect(() => {
     const handleScroll = (): void => {
-      const sections: string[] = ['home', 'about', 'skills', 'projects', 'contact']
+      const sections: string[] = ['home', 'about', 'experience', 'education', 'skills', 'projects', 'contact']
       const scrollPosition = window.scrollY + 200
 
       for (const section of sections) {
@@ -43,6 +43,8 @@ const Header: React.FC<HeaderProps> = () => {
   const navItems = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'education', label: 'Education' },
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' },

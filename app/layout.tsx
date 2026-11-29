@@ -11,15 +11,22 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Shukur - Full-Stack Developer Portfolio",
-  description: "Fresh graduate passionate about creating beautiful web experiences. Skilled in React, Next.js, Node.js, and modern web technologies.",
-  keywords: ["Full-Stack Developer", "React", "Next.js", "Node.js", "Web Development", "Portfolio"],
-  authors: [{ name: "Shukur Mahmud" }],
+  title: "Shukur Mahmud - Web Developer & Customer Support Specialist",
+  description: "Md. Shukur Mahmud is a Web Developer & Customer Support Specialist skilled in React, Next.js, Node.js and MongoDB. Currently working at Digitavision Ltd and Grow Business Solutions.",
+  keywords: ["Web Developer", "Customer Support Specialist", "React", "Next.js", "Node.js", "MongoDB", "Full-Stack Developer", "Portfolio", "Shukur Mahmud"],
+  authors: [{ name: "Md. Shukur Mahmud" }],
   openGraph: {
-    title: "Shukur - Full-Stack Developer Portfolio",
-    description: "Fresh graduate passionate about creating beautiful web experiences. Skilled in React, Next.js, Node.js, and modern web technologies.",
+    title: "Shukur Mahmud - Web Developer & Customer Support Specialist",
+    description: "Web Developer & Customer Support Specialist building modern web apps with React, Next.js and Node.js.",
     type: "website",
     locale: "en_US",
+    images: [{ url: "/Shukur-pic.png", width: 640, height: 640, alt: "Md. Shukur Mahmud" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "Shukur Mahmud - Web Developer & Customer Support Specialist",
+    description: "Web Developer & Customer Support Specialist building modern web apps with React, Next.js and Node.js.",
+    images: ["/Shukur-pic.png"],
   },
 };
 

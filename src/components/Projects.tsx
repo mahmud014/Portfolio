@@ -28,22 +28,22 @@ const Projects: React.FC<ProjectsProps> = () => {
   const projects: Project[] = [
     {
       title: "Portfolio Website",
-      description: "Personal portfolio built with React and Tailwind CSS. Features smooth animations and responsive design.",
-      tech: ["React", "Tailwind", "Framer Motion"],
+      description: "This very portfolio — built with Next.js, TypeScript and Tailwind CSS, with smooth Framer Motion animations, a working contact form and a fully responsive design.",
+      tech: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
       github: "https://github.com/mahmud014/Portfolio",
       live: "https://shukur-portfolio.vercel.app"
     },
     {
-      title: "Todo App",
-      description: "Simple task management app with CRUD operations. Learning project to practice React hooks and state management.",
-      tech: ["React", "JavaScript", "CSS"],
+      title: "QuantumCode",
+      description: "An app-store style web app to discover and explore applications, with category browsing, charts and install tracking saved in LocalStorage.",
+      tech: ["React", "Tailwind", "Recharts", "LocalStorage"],
       image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=600&fit=crop",
       github: "https://github.com/mahmud014/app-aplication",
       live: "https://quantumcode-aplication.vercel.app"
     },
     {
-      title: "Book App",
+      title: "Book Vibe",
       description: "Discover, read, and organize your favorite books with categories, ratings, and personalized reading lists.",
       tech: ["React", "API", "Tailwind"],
       image: "https://i.ibb.co.com/dwYMP3NZ/istockphoto-1313532517-612x612.jpg",
@@ -51,15 +51,15 @@ const Projects: React.FC<ProjectsProps> = () => {
       live: "https://book-vibe-chi.vercel.app/"
     },
     {
-      title: "E-commerce Store",
-      description: "Full-stack e-commerce platform with shopping cart, payment integration, and admin dashboard.",
-      tech: ["React", "Node.js", "MongoDB"],
+      title: "Shapora - E-commerce Store",
+      description: "Full-stack e-commerce platform built with Next.js, Express and MongoDB — product browsing, cart, Firebase authentication and a complete checkout flow.",
+      tech: ["Next.js", "React", "MongoDB", "Express"],
       image: "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=600&fit=crop",
       github: "https://github.com/mahmud014/Shoporo-next-app",
       live: "https://shoporo-next-app.vercel.app/"
     },
     {
-      title: "News Portal App",
+      title: "The Dragon News",
       description: "A modern news portal providing real-time headlines, category-based news, detailed articles, and a clean reading experience.",
       tech: ["React", "Firebase", "Tailwind"],
       image: "https://i.ibb.co.com/xSgL5DWL/istockphoto-182779981-612x612.jpg",
@@ -67,17 +67,17 @@ const Projects: React.FC<ProjectsProps> = () => {
       live: "https://dragon-news-37713.web.app/"
     },
     {
-      title: "Skills Course App",
-      description: "A learning platform offering skill-based courses with video lessons, quizzes, progress tracking, and certificate generation for students..",
-      tech: ["React", "Firebase", "Tailwind"],
+      title: "Skill-Hive",
+      description: "An interactive platform where people can offer, learn and exchange skills with each other — with user profiles, skill listings and a MongoDB-backed API.",
+      tech: ["React", "MongoDB", "Tailwind", "daisyUI"],
       image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&h=600&fit=crop",
       github: "https://github.com/mahmud014/Skill-Hive",
       live: "https://skill-hive-gold.vercel.app/"
     },
     {
-      title: "Restaurant App",
-      description: "A modern restaurant app with online menu browsing, food ordering, table reservations, and real-time order tracking.",
-      tech: ["React", "API", "CSS"],
+      title: "DishDive",
+      description: "A restaurant review platform to explore restaurants, read and write reviews and discover favourite dishes — built with React, Express and MongoDB Atlas.",
+      tech: ["React", "Node.js", "MongoDB", "Firebase"],
       image: "https://i.ibb.co.com/8VmT9wK/istockphoto-172446562-612x612.jpg",
       github: "https://github.com/mahmud014/DishDive-restaurant-App",
       live: "https://dishdive-e699b.web.app/"
@@ -85,23 +85,23 @@ const Projects: React.FC<ProjectsProps> = () => {
     {
       title: "Emergency Hotline",
       description: "A quick-access emergency support app with one-tap calling, location sharing, and essential hotline numbers for police, fire service, and medical services.",
-      tech: ["React", "Chart.js", "LocalStorage"],
+      tech: ["JavaScript", "API", "LocalStorage"],
       image: "https://i.ibb.co.com/VcD3VCF0/istockphoto-1363270862-612x612.jpg",
       github: "https://github.com/mahmud014/Emergency-Hotline-Assignment-5",
       live: "https://emergency-hotline-two.vercel.app/"
     },
     {
-      title: "Mobile Pay App",
+      title: "Payoo - Mobile Pay App",
       description: "A secure and user-friendly mobile payment system for sending money, mobile recharge, bill payments, and transaction tracking.",
-      tech: ["React", "Firebase", "Tailwind"],
+      tech: ["JavaScript", "HTML", "Tailwind"],
       image: "https://i.ibb.co.com/rRPp0qfy/photo-1651055705032-d4187855b004.jpg",
       github: "https://github.com/mahmud014/mobile-payoo",
       live: "https://mobile-payoo.vercel.app/"
     },
     {
-      title: "Learning App",
+      title: "English Janala",
       description: "Learn English easily with vocabulary practice, daily lessons, quizzes, and real-life examples — designed for Bangla speakers.",
-      tech: ["React", "TMDB API", "Tailwind"],
+      tech: ["JavaScript", "API", "Tailwind"],
       image: "https://i.ibb.co.com/sdNLPPyH/istockphoto-2208643645-612x612.webp",
       github: "https://github.com/mahmud014/English-janala-app",
       live: "https://english-janala-app.vercel.app/"
@@ -151,7 +151,7 @@ const Projects: React.FC<ProjectsProps> = () => {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          Projects I&apos;ve built while learning web development
+          Real projects I have designed, built and deployed — with live demos and source code
         </motion.p>
       </motion.div>
 
