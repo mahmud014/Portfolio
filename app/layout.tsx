@@ -31,6 +31,9 @@ export const metadata: Metadata = {
       follow: true,
     },
   },
+  verification: {
+    google: "CQ02diet9mqSW-TW1FG5dS274bAhBTYWoIFM6GzXhWE",
+  },
   openGraph: {
     title: "Shukur Mahmud - Web Developer & Customer Support Specialist",
     description: "Web Developer & Customer Support Specialist building modern web apps with React, Next.js and Node.js.",
