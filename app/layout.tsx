@@ -16,8 +16,8 @@ const OG_IMAGE = "https://i.postimg.cc/6q3HkpMk/media-generation-shukur-og-banne
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Shukur Mahmud - Web Developer & Customer Support Specialist",
-  description: "Hire a Full-Stack Web Developer in Bangladesh \u2014 Md. Shukur Mahmud builds fast business websites, e-commerce stores & web apps with React, Next.js & Node.js.",
-  keywords: ["Web Developer", "Customer Support Specialist", "React", "Next.js", "Node.js", "MongoDB", "Full-Stack Developer", "Portfolio", "Shukur Mahmud", "Md. Shukur Mahmud", "Web Developer Bangladesh", "Web Developer Tangail", "Hire Web Developer", "Freelance Web Developer Bangladesh", "E-commerce Website Developer", "Business Website Developer", "Website Developer Bangladesh"],
+  description: "Hire a Web Developer in Bangladesh \u2014 Md. Shukur Mahmud builds fast business websites, e-commerce stores & web apps with React, Next.js & Node.js.",
+  keywords: ["Web Developer", "Customer Support Specialist", "React", "Next.js", "Node.js", "MongoDB", "Full-Stack Developer", "Portfolio", "Shukur Mahmud", "Md. Shukur Mahmud", "Web Developer Bangladesh", "Hire Web Developer", "E-commerce Website Developer", "Business Website Developer", "Web Developer in Bangladesh", "Best Web Developer in Bangladesh"],
   authors: [{ name: "Md. Shukur Mahmud", url: SITE_URL }],
   creator: "Md. Shukur Mahmud",
   alternates: {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Shukur Mahmud - Web Developer & Customer Support Specialist",
-    description: "Full-Stack Web Developer in Bangladesh building business websites, e-commerce stores and web apps with React, Next.js and Node.js. Based in Tangail, working with clients worldwide.",
+    description: "Web Developer in Bangladesh building fast business websites, e-commerce stores and web apps with React, Next.js and Node.js.",
     url: SITE_URL,
     siteName: "Shukur Mahmud Portfolio",
     type: "website",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Shukur Mahmud - Web Developer & Customer Support Specialist",
-    description: "Full-Stack Web Developer in Bangladesh building business websites, e-commerce stores and web apps with React, Next.js and Node.js. Based in Tangail, working with clients worldwide.",
+    description: "Web Developer in Bangladesh building fast business websites, e-commerce stores and web apps with React, Next.js and Node.js.",
     images: [OG_IMAGE],
   },
 };
