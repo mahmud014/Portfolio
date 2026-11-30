@@ -10,24 +10,77 @@ const poppins = Poppins({
   display: 'swap',
 });
 
+const SITE_URL = "https://shukur-portfolio.vercel.app";
+const OG_IMAGE = "https://i.postimg.cc/6q3HkpMk/media-generation-shukur-og-banner-0-a3bc22b4-58f9-4b99-916c-ea6e7df8ffc9.jpg";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Shukur Mahmud - Web Developer & Customer Support Specialist",
   description: "Md. Shukur Mahmud is a Web Developer & Customer Support Specialist skilled in React, Next.js, Node.js and MongoDB. Currently working at Digitavision Ltd and Grow Business Solutions.",
-  keywords: ["Web Developer", "Customer Support Specialist", "React", "Next.js", "Node.js", "MongoDB", "Full-Stack Developer", "Portfolio", "Shukur Mahmud"],
-  authors: [{ name: "Md. Shukur Mahmud" }],
+  keywords: ["Web Developer", "Customer Support Specialist", "React", "Next.js", "Node.js", "MongoDB", "Full-Stack Developer", "Portfolio", "Shukur Mahmud", "Md. Shukur Mahmud", "Web Developer Bangladesh", "Web Developer Tangail"],
+  authors: [{ name: "Md. Shukur Mahmud", url: SITE_URL }],
+  creator: "Md. Shukur Mahmud",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
   openGraph: {
     title: "Shukur Mahmud - Web Developer & Customer Support Specialist",
     description: "Web Developer & Customer Support Specialist building modern web apps with React, Next.js and Node.js.",
+    url: SITE_URL,
+    siteName: "Shukur Mahmud Portfolio",
     type: "website",
     locale: "en_US",
-    images: [{ url: "/Shukur-pic.png", width: 640, height: 640, alt: "Md. Shukur Mahmud" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Md. Shukur Mahmud - Web Developer & Customer Support Specialist" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Shukur Mahmud - Web Developer & Customer Support Specialist",
     description: "Web Developer & Customer Support Specialist building modern web apps with React, Next.js and Node.js.",
-    images: ["/Shukur-pic.png"],
+    images: [OG_IMAGE],
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Md. Shukur Mahmud",
+  url: SITE_URL,
+  image: `${SITE_URL}/Shukur-pic.png`,
+  jobTitle: ["Web Developer", "Customer Support Specialist"],
+  description:
+    "Web Developer & Customer Support Specialist skilled in React, Next.js, Node.js and MongoDB, based in Tangail, Bangladesh.",
+  email: "mailto:anik955720@gmail.com",
+  worksFor: [
+    { "@type": "Organization", name: "Digitavision Ltd" },
+    { "@type": "Organization", name: "Grow Business Solutions" },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Tangail Sadar",
+    addressRegion: "Tangail",
+    addressCountry: "BD",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "European University of Bangladesh",
+  },
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "Node.js",
+    "MongoDB",
+    "JavaScript",
+    "Customer Support",
+  ],
+  sameAs: ["https://github.com/mahmud014"],
 };
 
 export default function RootLayout({
@@ -38,6 +91,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body suppressHydrationWarning className={`${poppins.variable} font-display antialiased bg-background-dark text-white`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
         <Toaster position="top-right" reverseOrder={false} />
       </body>
