@@ -130,7 +130,7 @@ const About: React.FC<AboutProps> = () => {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
-            Hi, I&apos;m Shukur Mahmud, a Web Developer & Customer Support Specialist based in Tangail, Bangladesh. I build full-stack web applications with React, Next.js, Node.js and MongoDB — and I currently work at Digitavision Ltd and Grow Business Solutions, combining clean, responsive development with professional customer support.
+            Hi, I&apos;m Shukur Mahmud, a Web Developer & Customer Support Specialist based in Dhaka, Bangladesh. I build full-stack web applications with React, Next.js, Node.js and MongoDB — and I currently work at Digitavision Ltd and Grow Business Solutions, combining clean, responsive development with professional customer support.
           </motion.p>
 
           <motion.div 
