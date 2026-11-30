@@ -51,8 +51,8 @@ const Header: React.FC<HeaderProps> = () => {
   ]
 
   return (
-    <header className="w-full max-w-7xl mx-auto px-4 py-6 sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
-      <nav className="flex justify-between items-center">
+    <header className="w-full sticky top-0 z-50 bg-background-light dark:bg-background-dark shadow-lg shadow-black/5 border-b border-gray-200 dark:border-gray-800">
+      <nav className="flex justify-between items-center max-w-7xl mx-auto px-4 py-4">
         <div className="flex items-center space-x-2">
           <span className="text-2xl font-bold text-gray-900 dark:text-white">Shukur.</span>
         </div>
